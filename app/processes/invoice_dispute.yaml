@@ -1,0 +1,23 @@
+﻿process_id: invoice_dispute
+name: "Invoice Dispute & Reconciliation"
+category: "Finance Operations"
+auto_resolve_enabled: false
+min_confidence: 0.85
+sla_minutes: 240
+estimated_manual_minutes: 45
+requires_human_approval: true
+sop_checklist:
+  - "Verify vendor invoice ID and billing month"
+  - "Cross-check disputed amount against PO ledger"
+  - "Check user sentiment and escalation priority"
+  - "Approve credit memo or request supporting documents"
+steps:
+  - id: verify_user
+    skill: "db_verify_employee"
+    description: "Verify requester details"
+  - id: create_ticket
+    skill: "db_create_ticket"
+    description: "Create Finance dispute ticket for Agent Assist queue"
+  - id: escalate_agent
+    skill: "escalate_to_agent_assist"
+    description: "Route to L2 Human Agent Copilot with AI summary and draft reply"

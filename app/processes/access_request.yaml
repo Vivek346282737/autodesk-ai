@@ -1,0 +1,20 @@
+﻿process_id: access_request
+name: "VPN / System Access Request"
+category: "IAM & Security"
+auto_resolve_enabled: true
+min_confidence: 0.82
+sla_minutes: 30
+estimated_manual_minutes: 25
+steps:
+  - id: verify_user
+    skill: "db_verify_employee"
+    description: "Verify employee identity and department"
+  - id: create_ticket
+    skill: "db_create_ticket"
+    description: "Log access request ticket"
+  - id: provision_access
+    skill: "iam_provision_access"
+    description: "Grant standard role-based access via OpenAPI skill"
+  - id: notify_user
+    skill: "send_confirmation"
+    description: "Confirm access provisioning"

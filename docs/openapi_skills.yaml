@@ -1,0 +1,43 @@
+﻿openapi: 3.0.3
+info:
+  title: AutoDesk AI - Reusable Cognitive Skills Registry
+  version: 2.0.0
+  description: OpenAPI-compliant skill definitions aligned with watsonx Orchestrate patterns.
+paths:
+  /requests:
+    post:
+      summary: Submit unstructured employee request for cognitive triage & orchestration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                emp_id:
+                  type: string
+                  example: EMP101
+                message:
+                  type: string
+                  example: Mera SAP account lock ho gaya hai, unlock kar do
+      responses:
+        "200":
+          description: Orchestration result (auto-resolved or escalated to Agent Assist)
+  /tickets/{ticket_id}/approve:
+    post:
+      summary: Human-in-the-loop Agent Assist approval skill
+      parameters:
+        - name: ticket_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ticket resolved and audit trail updated
+  /metrics:
+    get:
+      summary: Automation ROI, deflection rate, and minutes saved
+      responses:
+        "200":
+          description: Real-time KPI snapshot

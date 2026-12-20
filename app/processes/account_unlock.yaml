@@ -1,0 +1,20 @@
+﻿process_id: account_unlock
+name: "Enterprise Account Unlock"
+category: "IT Operations"
+auto_resolve_enabled: true
+min_confidence: 0.80
+sla_minutes: 5
+estimated_manual_minutes: 15
+steps:
+  - id: verify_user
+    skill: "db_verify_employee"
+    description: "Verify employee ID and active status in directory"
+  - id: create_ticket
+    skill: "db_create_ticket"
+    description: "Log service request in ITSM database"
+  - id: run_rpa_unlock
+    skill: "rpa_unlock_account"
+    description: "Trigger Playwright RPA bot on legacy portal to unlock account"
+  - id: notify_user
+    skill: "send_confirmation"
+    description: "Return resolution confirmation to User Assist"
