@@ -1,26 +1,43 @@
-﻿# AutoDesk AI — Cognitive Process Automation Suite
+# AutoDesk AI — Cognitive Process Automation (CPA) Suite
 
-A modular enterprise service desk platform that converts declarative **process definitions** into automated IT, IAM, and Finance workflows. It combines **IBM Watson NLU** for intent and sentiment analysis, an **OpenAPI-style skill orchestrator**, **Playwright RPA** for legacy portal execution, and dual **User Assist** and **Agent Assist** interfaces.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.40+-FF4B4B?logo=streamlit&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-RPA-2EAD33?logo=playwright&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Audit_Logs-003B57?logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-## Key Capabilities
+An enterprise-grade **Cognitive Process Automation (CPA)** platform that transforms declarative YAML process definitions into automated, auditable IT, IAM, and Finance workflows. Built with **IBM Watson NLU** for intent and sentiment triage, an **OpenAPI-style skill orchestrator**, **Playwright headless RPA** with screenshot evidence, and dual **User Assist** and **Agent Assist** interfaces.
 
-- **Cognitive Triage (pp/cognitive/watson_client.py)**: Uses the ibm-watson NLU SDK with a local fallback adapter so the suite runs out of the box without cloud credentials.
-- **Process Definition Engine (pp/processes/*.yaml)**: Declarative YAML SOPs defining confidence thresholds, SLAs, and routing rules.
-- **Orchestrator & Skill Registry (pp/orchestrator/engine.py)**: Chains backend actions, gates auto-resolution vs. escalation, and supports RPA retries.
-- **RPA Execution (pp/rpa/worker.py)**: Headless Playwright Chromium worker with screenshot evidence served via /screenshots/{filename}.
-- **Dual Assistance UI (pp/ui/dashboard.py)**:
-  - **User Assist**: Self-service intake with 1-click demo prompts.
-  - **Agent Assist**: L2 copilot queue with search/status filtering, audit timeline, approve/reject/retry controls, and RPA evidence gallery.
-- **Observability & Delivery Docs**: Metrics dashboard, intent/sentiment charts, CSV exports, SQLite audit logs, E2E test suite (	ests/test_e2e.py), plus docs/PDD.md and docs/SDD.md.
+---
 
-## Quick Start
+## Architecture
 
-1. Start FastAPI backend:
-   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-2. Start Streamlit UI (in a second terminal):
-   python -m streamlit run app/ui/dashboard.py --server.port 8501
-3. Run E2E verification:
-   $env:PYTHONPATH="."; python tests\test_e2e.py
-
-## License
-MIT
+```text
+Unstructured Request (English / Hinglish)
+                │
+                ▼
+     ┌─────────────────────┐
+     │   IBM Watson NLU    │  (Intent, Entity & Sentiment Extraction)
+     │   + Local Fallback  │
+     └──────────┬──────────┘
+                │
+                ▼
+     ┌─────────────────────┐
+     │  YAML Orchestrator  │  (Confidence Thresholds & Routing Rules)
+     │  app/processes/*.yaml│
+     └────┬───────────┬────┘
+          │           │
+   High Confidence  Low Confidence / High Risk
+          │           │
+          ▼           ▼
+   ┌─────────────┐  ┌──────────────────┐
+   │ Playwright  │  │  Agent Assist    │
+   │ RPA Worker  │  │  (L2 Human Loop) │
+   └──────┬──────┘  └────────┬─────────┘
+          │                  │
+          └────────┬─────────┘
+                   ▼
+        ┌─────────────────────┐
+        │ SQLite + Audit Logs │  (Immutable Timeline & Evidence)
+        └─────────────────────┘
